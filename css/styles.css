@@ -375,6 +375,8 @@ body.detail-active .navbar { display: none; }
   font-size: .85rem;
 }
 .footer p { color: rgba(255,255,255,.7); }
+.footer-link { color: rgba(255,255,255,.7); text-decoration: underline; }
+.footer-link:hover { color: #fff; }
 
 /* ===== ANIMATIONS ===== */
 .fade-in {
