@@ -97,20 +97,22 @@
         <p>Understanding why shared quality ownership matters — and what it actually means</p>
       </div>
       <div class="content-block">
-        <h3>Quality Has Been Siloed — And That Worked, Until Now</h3>
-        <p>For years, engineering organizations have relied on dedicated quality engineers to own test planning, test execution, failure analysis, and release sign-off. This model made sense: it created deep expertise, clear ownership, and a reliable safety net before code shipped. Quality engineers became the team members who knew the test infrastructure inside and out, who could tell you whether a release was healthy at a glance, and who caught the bugs that would have reached customers.</p>
-        <p>But this model also created an unintended side effect: it allowed the rest of the team to treat quality as someone else's job. When there's a dedicated person running regression, triaging failures, and signing off on releases, it's easy for developers to ship code and move on — trusting that someone downstream will catch the problems.</p>
+        <h3>Our QE Teams Have Always Been Different</h3>
+        <p>Our QE teams have historically been staffed differently from traditional quality organizations. Many of our quality engineers already focus heavily on automation, writing code, and building test infrastructure — work that looks a lot like software engineering. Over time, this led to individual, one-off role changes as people moved into SE positions. This program formalizes that pattern into a deliberate, holistic process rather than handling it case by case.</p>
 
-        <h3>The Industry Is Moving Toward Shared Responsibility</h3>
-        <p>Across the software industry, organizations are recognizing that quality is most effective when it's built in, not bolted on. The shift to shared quality ownership means that every engineer — developers, team leads, architects, managers — takes responsibility for the quality of what they ship. This isn't a new idea; it's the logical extension of practices like test-driven development, continuous integration, and "you build it, you run it."</p>
-        <p>What is new is making this shift deliberately at the organizational level, especially when teams have had dedicated QEs for a long time.</p>
+        <h3>What This Program Is</h3>
+        <p>This is a voluntary transition pathway for quality engineers who are already performing software engineering work — or who want to move in that direction — to formally transition into an SE role. Participation is entirely voluntary. Choosing not to apply has no negative impact on your current role, and there are no short-term plans to eliminate the QE role.</p>
+        <p>This is not a title change. The intent is for people who transition to actually move into the software engineering job family, with responsibilities that align with other SEs on the team. If someone is still primarily doing QE work, the transition isn't the right fit yet.</p>
 
-        <h3>This Isn't About Eliminating Quality Expertise</h3>
-        <p>Let's be clear about what this is not: it's not about getting rid of quality engineers or pretending their work doesn't matter. The expertise that QEs bring — deep knowledge of test strategy, failure patterns, release health, and automation — is invaluable. The goal is to amplify that expertise across the entire team rather than concentrating it in a few individuals.</p>
-        <p>When quality is everyone's job, teams build it into their design reviews, their definition of done, their code reviews, and their daily work. The result is higher quality, fewer surprises at release time, and a team that collectively owns outcomes rather than throwing work over the wall.</p>
+        <h3>What Changes for the Team</h3>
+        <p>When a QE transitions, that QE position won't be backfilled. Instead, the quality work they performed becomes a shared responsibility across the entire team. Every engineer — developers, leads, architects, managers — is responsible for the quality of what the team ships. Software engineers are expected to own robust automation, test planning, and quality validation as part of their core work, not as an afterthought.</p>
+        <p>For teams where some QEs transition and others stay, managers need to actively prevent the remaining QEs from absorbing all the quality work by default. The goal is distribution across the team, not concentration onto fewer people.</p>
+
+        <h3>The Agentic SDLC Changes the Equation</h3>
+        <p>This transition is happening alongside the adoption of agentic AI tooling across the SDLC. Quality and codegen agents will absorb much of the manual, repetitive quality work — test generation, routine failure analysis, regression detection. As this tooling matures, people's roles shift toward being domain experts who direct and review agent output, rather than doing all the manual work themselves. These two transitions are complementary and should be planned together.</p>
 
         <div class="callout">
-          <p><strong>Key Insight:</strong> When quality is everyone's job, it gets built in rather than bolted on. The goal is not to do less quality work — it's to do quality work differently, and together.</p>
+          <p><strong>Key point:</strong> Quality doesn't go away — it gets distributed. Every engineer owns the quality of what they ship, supported by better tooling and shared team practices.</p>
         </div>
       </div>
     </div>
@@ -556,9 +558,9 @@
         </div>
 
         <div class="antipattern-card">
-          <span class="ap-icon">🤷</span>
-          <h4>"We'll Figure It Out Later"</h4>
-          <p>Not having deliberate conversations about knowledge transfer before people transition roles. By the time you realize you need the knowledge, the person who had it has moved on.</p>
+          <span class="ap-icon">📈</span>
+          <h4>"Same Output, More Work"</h4>
+          <p>The team absorbs quality responsibilities — test planning, failure triage, release sign-off — but nobody adjusts feature velocity expectations with leadership. People burn out trying to do both at the same pace.</p>
         </div>
 
         <div class="antipattern-card">
@@ -573,11 +575,6 @@
           <p>Trying to redistribute everything simultaneously instead of phasing the transition deliberately. Overwhelming the team with too many changes at once is a recipe for dropped balls and quality regressions.</p>
         </div>
 
-        <div class="antipattern-card">
-          <span class="ap-icon">🔒</span>
-          <h4>"The Knowledge Silo"</h4>
-          <p>Letting critical QE knowledge walk out the door without documentation or pairing sessions. Tribal knowledge that isn't transferred is tribal knowledge that's lost — permanently.</p>
-        </div>
 
       </div>
     </div>
