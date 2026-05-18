@@ -1,45 +1,105 @@
-/* ===== Smooth Scroll for Nav & Cards ===== */
 document.addEventListener('DOMContentLoaded', () => {
-  // Scroll-based fade-in animations
+  const dashboard = document.getElementById('dashboard');
+  const detail = document.getElementById('detail');
+  const pages = document.querySelectorAll('.detail-page');
+  const prevLink = document.getElementById('prev-link');
+  const nextLink = document.getElementById('next-link');
+
+  const pageOrder = [
+    'the-shift', 'activities', 'patterns', 'agentic',
+    'conversations', 'checklist', 'antipatterns'
+  ];
+
+  const pageNames = {
+    'the-shift': 'The Shift',
+    'activities': 'QE Activities',
+    'patterns': 'Patterns',
+    'agentic': 'Agentic SDLC',
+    'conversations': 'Conversations',
+    'checklist': 'Checklist',
+    'antipatterns': 'Anti-patterns'
+  };
+
+  // --- Routing ---
+
+  function showDashboard() {
+    dashboard.style.display = '';
+    detail.style.display = 'none';
+    pages.forEach(p => p.style.display = 'none');
+    document.body.classList.remove('detail-active');
+    window.scrollTo({ top: 0 });
+  }
+
+  function showPage(pageId) {
+    const page = document.querySelector(`.detail-page[data-page="${pageId}"]`);
+    if (!page) { showDashboard(); return; }
+
+    dashboard.style.display = 'none';
+    detail.style.display = '';
+    pages.forEach(p => p.style.display = 'none');
+    page.style.display = 'block';
+    document.body.classList.add('detail-active');
+
+    // Update prev/next
+    const idx = pageOrder.indexOf(pageId);
+    if (idx > 0) {
+      prevLink.href = '#' + pageOrder[idx - 1];
+      prevLink.textContent = '← ' + pageNames[pageOrder[idx - 1]];
+      prevLink.style.visibility = 'visible';
+    } else {
+      prevLink.style.visibility = 'hidden';
+    }
+    if (idx < pageOrder.length - 1) {
+      nextLink.href = '#' + pageOrder[idx + 1];
+      nextLink.textContent = pageNames[pageOrder[idx + 1]] + ' →';
+      nextLink.style.visibility = 'visible';
+    } else {
+      nextLink.style.visibility = 'hidden';
+    }
+
+    window.scrollTo({ top: 0 });
+  }
+
+  function route() {
+    const hash = window.location.hash.slice(1);
+    if (hash && pageOrder.includes(hash)) {
+      showPage(hash);
+    } else {
+      showDashboard();
+    }
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+
+  // Back link
+  document.querySelector('.back-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    window.location.hash = '';
+  });
+
+  // Logo link back to dashboard
+  document.querySelector('.nav-logo').addEventListener('click', (e) => {
+    e.preventDefault();
+    window.location.hash = '';
+  });
+
+  // --- Dashboard fade-in ---
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
+      if (entry.isIntersecting) entry.target.classList.add('visible');
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-  // Back to top
-  const backBtn = document.querySelector('.back-to-top');
-  window.addEventListener('scroll', () => {
-    backBtn.classList.toggle('visible', window.scrollY > 500);
-  });
-  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  // Active nav link
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(section => {
-      const top = section.offsetTop - 120;
-      if (window.scrollY >= top) current = section.getAttribute('id');
-    });
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-    });
-  });
-
-  // Accordion
+  // --- Accordion ---
   document.querySelectorAll('.accordion-header').forEach(header => {
     header.addEventListener('click', () => {
       const item = header.parentElement;
       const body = item.querySelector('.accordion-body');
       const isOpen = item.classList.contains('open');
 
-      // Close all others in same group
       item.closest('.accordion-group')?.querySelectorAll('.accordion-item.open').forEach(other => {
         if (other !== item) {
           other.classList.remove('open');
@@ -57,16 +117,57 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Checklist
-  document.querySelectorAll('.checklist-item').forEach(item => {
+  // --- Checklist with localStorage ---
+  const STORAGE_KEY = 'sqo-checklist';
+
+  function loadChecklist() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch { return {}; }
+  }
+
+  function saveChecklist(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function updateProgress() {
+    const total = document.querySelectorAll('.checklist-item[data-key]').length;
+    const checked = document.querySelectorAll('.checklist-item.checked').length;
+    const fill = document.getElementById('progress-fill');
+    const text = document.getElementById('progress-text');
+    if (fill) fill.style.width = (total ? (checked / total) * 100 : 0) + '%';
+    if (text) text.textContent = `${checked} of ${total} complete`;
+  }
+
+  // Restore state
+  const saved = loadChecklist();
+  document.querySelectorAll('.checklist-item[data-key]').forEach(item => {
+    const key = item.dataset.key;
+    if (saved[key]) {
+      item.classList.add('checked');
+      const cb = item.querySelector('input[type="checkbox"]');
+      if (cb) cb.checked = true;
+    }
+
     item.addEventListener('click', () => {
       item.classList.toggle('checked');
       const cb = item.querySelector('input[type="checkbox"]');
-      if (cb) cb.checked = !cb.checked;
+      if (cb) cb.checked = item.classList.contains('checked');
+
+      const state = loadChecklist();
+      if (item.classList.contains('checked')) {
+        state[key] = true;
+      } else {
+        delete state[key];
+      }
+      saveChecklist(state);
+      updateProgress();
     });
   });
 
-  // Download checklist as markdown
+  updateProgress();
+
+  // Download checklist (reflects current state)
   document.getElementById('download-checklist')?.addEventListener('click', () => {
     const groups = document.querySelectorAll('.checklist-group');
     let md = '# Team Readiness Checklist\n';
@@ -77,14 +178,16 @@ document.addEventListener('DOMContentLoaded', () => {
     groups.forEach(group => {
       const title = group.querySelector('h3').textContent;
       md += `### ${title}\n\n`;
-      group.querySelectorAll('.check-label').forEach(label => {
-        md += `- [ ] ${label.textContent.trim()}\n`;
+      group.querySelectorAll('.checklist-item').forEach(item => {
+        const label = item.querySelector('.check-label').textContent.trim();
+        const checked = item.classList.contains('checked');
+        md += `- [${checked ? 'x' : ' '}] ${label}\n`;
       });
       md += '\n';
     });
 
     md += '---\n\n';
-    md += '_Use this checklist to track your team\'s progress through the transition. Review regularly with your team lead or manager._\n';
+    md += '_Use this checklist to track your team\'s progress through the transition._\n';
 
     const blob = new Blob([md], { type: 'text/markdown' });
     const url = URL.createObjectURL(blob);
@@ -102,5 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const cb = item.querySelector('input[type="checkbox"]');
       if (cb) cb.checked = false;
     });
+    saveChecklist({});
+    updateProgress();
   });
 });

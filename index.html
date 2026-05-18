@@ -15,426 +15,433 @@
 <!-- ===== NAVBAR ===== -->
 <nav class="navbar">
   <div class="navbar-inner">
-    <div class="nav-logo">Quality → <span>Shared</span></div>
-    <div class="nav-links">
-      <a href="#the-shift">The Shift</a>
-      <a href="#activities">Activities</a>
-      <a href="#patterns">Patterns</a>
-      <a href="#agentic">Agentic SDLC</a>
-      <a href="#conversations">Conversations</a>
-      <a href="#checklist">Checklist</a>
-      <a href="#antipatterns">Anti-patterns</a>
-    </div>
+    <a href="#" class="nav-logo">Quality → <span>Shared</span></a>
   </div>
 </nav>
 
-<!-- ===== HERO ===== -->
-<header class="hero">
-  <div class="hero-content">
-    <h1>Shared Quality <span>Ownership</span></h1>
-    <p class="subtitle">A practical guide for engineering teams transitioning from dedicated quality engineering to shared quality responsibility</p>
-    <p class="intro">This isn't about losing quality engineers — it's about evolving how teams think about quality. This guide helps managers, team leads, and quality engineers navigate the shift deliberately and successfully.</p>
-  </div>
-</header>
+<!-- ===== DASHBOARD VIEW ===== -->
+<div id="dashboard" class="view">
 
-<!-- ===== TOPIC GRID ===== -->
-<section class="section">
-  <div class="section-inner">
-    <div class="topic-grid fade-in">
-      <a href="#the-shift" class="topic-card">
-        <span class="card-icon">🔄</span>
-        <h3>The Shift</h3>
-        <p>Why shared quality ownership matters</p>
-      </a>
-      <a href="#activities" class="topic-card">
-        <span class="card-icon">🔍</span>
-        <h3>QE Activities Today</h3>
-        <p>What quality engineers actually do</p>
-      </a>
-      <a href="#patterns" class="topic-card">
-        <span class="card-icon">🧩</span>
-        <h3>Redistribution Patterns</h3>
-        <p>How teams can absorb quality work</p>
-      </a>
-      <a href="#agentic" class="topic-card">
-        <span class="card-icon">🤖</span>
-        <h3>The Agentic SDLC</h3>
-        <p>How AI tooling changes the equation</p>
-      </a>
-      <a href="#conversations" class="topic-card">
-        <span class="card-icon">💬</span>
-        <h3>Conversations to Have</h3>
-        <p>Facilitating the transition</p>
-      </a>
-      <a href="#checklist" class="topic-card">
-        <span class="card-icon">✅</span>
-        <h3>Team Readiness Checklist</h3>
-        <p>Assess your team's preparedness</p>
-      </a>
-      <a href="#antipatterns" class="topic-card">
-        <span class="card-icon">⚠️</span>
-        <h3>Anti-patterns</h3>
-        <p>Common mistakes to avoid</p>
-      </a>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Shared Quality <span>Ownership</span></h1>
+      <p class="subtitle">A guide for managers, leads, and quality engineers navigating our transition to shared quality responsibility</p>
+      <p class="intro">We're formalizing a voluntary pathway for quality engineers who are already performing software engineering work to transition into SE roles. Vacated QE positions won't be backfilled — instead, quality becomes a shared responsibility across the entire team: developers, leads, architects, and managers. This guide helps you plan that shift deliberately.</p>
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- ===== THE SHIFT ===== -->
-<section id="the-shift" class="section section-alt">
-  <div class="section-inner">
-    <div class="section-header fade-in">
-      <span class="section-icon">🔄</span>
-      <h2>The Shift</h2>
-      <p>Understanding why shared quality ownership matters — and what it actually means</p>
+  <section class="section">
+    <div class="section-inner">
+      <div class="topic-grid fade-in">
+        <a href="#the-shift" class="topic-card" data-target="the-shift">
+          <span class="card-icon">🔄</span>
+          <h3>The Shift</h3>
+          <p>Why shared quality ownership matters</p>
+        </a>
+        <a href="#activities" class="topic-card" data-target="activities">
+          <span class="card-icon">🔍</span>
+          <h3>QE Activities Today</h3>
+          <p>What quality engineers actually do</p>
+        </a>
+        <a href="#patterns" class="topic-card" data-target="patterns">
+          <span class="card-icon">🧩</span>
+          <h3>Redistribution Patterns</h3>
+          <p>How teams can absorb quality work</p>
+        </a>
+        <a href="#agentic" class="topic-card" data-target="agentic">
+          <span class="card-icon">🤖</span>
+          <h3>The Agentic SDLC</h3>
+          <p>How AI tooling changes the equation</p>
+        </a>
+        <a href="#conversations" class="topic-card" data-target="conversations">
+          <span class="card-icon">💬</span>
+          <h3>Conversations to Have</h3>
+          <p>Facilitating the transition</p>
+        </a>
+        <a href="#checklist" class="topic-card" data-target="checklist">
+          <span class="card-icon">✅</span>
+          <h3>Team Readiness Checklist</h3>
+          <p>Assess your team's preparedness</p>
+        </a>
+        <a href="#antipatterns" class="topic-card" data-target="antipatterns">
+          <span class="card-icon">⚠️</span>
+          <h3>Anti-patterns</h3>
+          <p>Common mistakes to avoid</p>
+        </a>
+      </div>
     </div>
-    <div class="content-block fade-in">
-      <h3>Quality Has Been Siloed — And That Worked, Until Now</h3>
-      <p>For years, engineering organizations have relied on dedicated quality engineers to own test planning, test execution, failure analysis, and release sign-off. This model made sense: it created deep expertise, clear ownership, and a reliable safety net before code shipped. Quality engineers became the team members who knew the test infrastructure inside and out, who could tell you whether a release was healthy at a glance, and who caught the bugs that would have reached customers.</p>
-      <p>But this model also created an unintended side effect: it allowed the rest of the team to treat quality as someone else's job. When there's a dedicated person running regression, triaging failures, and signing off on releases, it's easy for developers to ship code and move on — trusting that someone downstream will catch the problems.</p>
+  </section>
 
-      <h3>The Industry Is Moving Toward Shared Responsibility</h3>
-      <p>Across the software industry, organizations are recognizing that quality is most effective when it's built in, not bolted on. The shift to shared quality ownership means that every engineer — developers, team leads, architects, managers — takes responsibility for the quality of what they ship. This isn't a new idea; it's the logical extension of practices like test-driven development, continuous integration, and "you build it, you run it."</p>
-      <p>What is new is making this shift deliberately at the organizational level, especially when teams have had dedicated QEs for a long time.</p>
+</div>
 
-      <h3>This Isn't About Eliminating Quality Expertise</h3>
-      <p>Let's be clear about what this is not: it's not about getting rid of quality engineers or pretending their work doesn't matter. The expertise that QEs bring — deep knowledge of test strategy, failure patterns, release health, and automation — is invaluable. The goal is to amplify that expertise across the entire team rather than concentrating it in a few individuals.</p>
-      <p>When quality is everyone's job, teams build it into their design reviews, their definition of done, their code reviews, and their daily work. The result is higher quality, fewer surprises at release time, and a team that collectively owns outcomes rather than throwing work over the wall.</p>
+<!-- ===== DETAIL VIEW ===== -->
+<div id="detail" class="view" style="display:none;">
 
-      <div class="callout">
-        <p><strong>💡 Key Insight:</strong> When quality is everyone's job, it gets built in rather than bolted on. The goal is not to do less quality work — it's to do quality work differently, and together.</p>
+  <div class="detail-topbar">
+    <div class="detail-topbar-inner">
+      <a href="#" class="back-link">← Back to overview</a>
+      <div class="detail-pager">
+        <a href="#" class="pager-btn pager-prev" id="prev-link">← Prev</a>
+        <span class="pager-sep">|</span>
+        <a href="#" class="pager-btn pager-next" id="next-link">Next →</a>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ===== QE ACTIVITIES TODAY ===== -->
-<section id="activities" class="section">
-  <div class="section-inner">
-    <div class="section-header fade-in">
-      <span class="section-icon">🔍</span>
-      <h2>QE Activities Today</h2>
-      <p>Before redistributing work, teams need to understand what quality engineers actually do day-to-day</p>
-    </div>
-    <div class="accordion-group fade-in">
+  <!-- ===== THE SHIFT ===== -->
+  <article class="detail-page" data-page="the-shift">
+    <div class="detail-inner">
+      <div class="detail-header">
+        <span class="section-icon">🔄</span>
+        <h2>The Shift</h2>
+        <p>Understanding why shared quality ownership matters — and what it actually means</p>
+      </div>
+      <div class="content-block">
+        <h3>Quality Has Been Siloed — And That Worked, Until Now</h3>
+        <p>For years, engineering organizations have relied on dedicated quality engineers to own test planning, test execution, failure analysis, and release sign-off. This model made sense: it created deep expertise, clear ownership, and a reliable safety net before code shipped. Quality engineers became the team members who knew the test infrastructure inside and out, who could tell you whether a release was healthy at a glance, and who caught the bugs that would have reached customers.</p>
+        <p>But this model also created an unintended side effect: it allowed the rest of the team to treat quality as someone else's job. When there's a dedicated person running regression, triaging failures, and signing off on releases, it's easy for developers to ship code and move on — trusting that someone downstream will catch the problems.</p>
 
-      <div class="accordion-item">
-        <button class="accordion-header">
-          <span class="accordion-icon">🧪</span>
-          Validation &amp; Verification
-          <span class="accordion-arrow">▾</span>
-        </button>
-        <div class="accordion-body">
-          <div class="accordion-body-inner">
-            <p>The core quality gate activities that determine whether features and fixes actually work as intended before they reach customers.</p>
-            <ul>
-              <li><strong>Bug validation</strong> — Confirming reported bugs are reproducible and verifying fixes actually resolve them</li>
-              <li><strong>Feature validation</strong> — End-to-end testing of new features against requirements and acceptance criteria</li>
-              <li><strong>Release sign-off</strong> — Final quality assessment before a release goes out, including downstream release validation</li>
-            </ul>
-          </div>
+        <h3>The Industry Is Moving Toward Shared Responsibility</h3>
+        <p>Across the software industry, organizations are recognizing that quality is most effective when it's built in, not bolted on. The shift to shared quality ownership means that every engineer — developers, team leads, architects, managers — takes responsibility for the quality of what they ship. This isn't a new idea; it's the logical extension of practices like test-driven development, continuous integration, and "you build it, you run it."</p>
+        <p>What is new is making this shift deliberately at the organizational level, especially when teams have had dedicated QEs for a long time.</p>
+
+        <h3>This Isn't About Eliminating Quality Expertise</h3>
+        <p>Let's be clear about what this is not: it's not about getting rid of quality engineers or pretending their work doesn't matter. The expertise that QEs bring — deep knowledge of test strategy, failure patterns, release health, and automation — is invaluable. The goal is to amplify that expertise across the entire team rather than concentrating it in a few individuals.</p>
+        <p>When quality is everyone's job, teams build it into their design reviews, their definition of done, their code reviews, and their daily work. The result is higher quality, fewer surprises at release time, and a team that collectively owns outcomes rather than throwing work over the wall.</p>
+
+        <div class="callout">
+          <p><strong>Key Insight:</strong> When quality is everyone's job, it gets built in rather than bolted on. The goal is not to do less quality work — it's to do quality work differently, and together.</p>
         </div>
-      </div>
-
-      <div class="accordion-item">
-        <button class="accordion-header">
-          <span class="accordion-icon">📋</span>
-          Test Planning &amp; Strategy
-          <span class="accordion-arrow">▾</span>
-        </button>
-        <div class="accordion-body">
-          <div class="accordion-body-inner">
-            <p>The strategic work of deciding what to test, how to test it, and where tests should live across the development pipeline.</p>
-            <ul>
-              <li><strong>Test planning for new features</strong> — Designing test approaches for new or updated functionality</li>
-              <li><strong>Test placement decisions</strong> — Determining what gets tested upstream, midstream, or downstream and why</li>
-              <li><strong>Coverage analysis</strong> — Identifying gaps in test coverage and prioritizing what to address</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="accordion-item">
-        <button class="accordion-header">
-          <span class="accordion-icon">⚙️</span>
-          Automation
-          <span class="accordion-arrow">▾</span>
-        </button>
-        <div class="accordion-body">
-          <div class="accordion-body-inner">
-            <p>Building and maintaining the automated test infrastructure that catches regressions and validates functionality at scale.</p>
-            <ul>
-              <li><strong>Test automation creation</strong> — Writing new automated tests for features and regression scenarios</li>
-              <li><strong>Automation maintenance</strong> — Keeping existing tests healthy, updating them when features change</li>
-              <li><strong>Downstream test repo management</strong> — Maintaining and enhancing downstream-specific test repositories</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="accordion-item">
-        <button class="accordion-header">
-          <span class="accordion-icon">🔧</span>
-          Pipeline &amp; Infrastructure
-          <span class="accordion-arrow">▾</span>
-        </button>
-        <div class="accordion-body">
-          <div class="accordion-body-inner">
-            <p>The CI/CD plumbing that makes automated testing possible — often deeply understood by QEs and nobody else.</p>
-            <ul>
-              <li><strong>Jenkins pipeline management</strong> — Configuring, maintaining, and updating CI/CD pipelines for test execution</li>
-              <li><strong>Pipeline configuration</strong> — Adding new test suites to pipelines, managing execution order and triggers</li>
-              <li><strong>Regression run orchestration</strong> — Scheduling and managing full regression runs across environments</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="accordion-item">
-        <button class="accordion-header">
-          <span class="accordion-icon">📊</span>
-          Release Health
-          <span class="accordion-arrow">▾</span>
-        </button>
-        <div class="accordion-body">
-          <div class="accordion-body-inner">
-            <p>Ongoing monitoring and assessment of release readiness — often the early warning system that catches problems before they ship.</p>
-            <ul>
-              <li><strong>Full regression runs</strong> — Regular (often weekly) complete test suite execution to assess release health</li>
-              <li><strong>Release status checking</strong> — Synthesizing test results into a clear picture of where the release stands</li>
-              <li><strong>CVE-driven testing</strong> — Security vulnerability validation, typically QE-led with developer support</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="accordion-item">
-        <button class="accordion-header">
-          <span class="accordion-icon">🔎</span>
-          Failure Analysis
-          <span class="accordion-arrow">▾</span>
-        </button>
-        <div class="accordion-body">
-          <div class="accordion-body-inner">
-            <p>The investigative work of understanding why tests fail — distinguishing real bugs from flakes, infrastructure issues, and environmental problems.</p>
-            <ul>
-              <li><strong>Test failure triage</strong> — Analyzing nightly and CI failures to determine root cause and severity</li>
-              <li><strong>Root cause investigation</strong> — Deep dives into complex failures that span multiple components</li>
-              <li><strong>Flake management</strong> — Identifying, tracking, and resolving intermittent test failures</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== REDISTRIBUTION PATTERNS ===== -->
-<section id="patterns" class="section section-alt">
-  <div class="section-inner">
-    <div class="section-header fade-in">
-      <span class="section-icon">🧩</span>
-      <h2>Redistribution Patterns</h2>
-      <p>Practical approaches that teams have used to absorb quality work — not prescriptions, but patterns to adapt</p>
-    </div>
-    <div class="pattern-grid fade-in">
-
-      <div class="pattern-card">
-        <span class="pattern-label">Validation</span>
-        <h4>Developers Own What They Ship</h4>
-        <ul>
-          <li>Feature developers validate their own work end-to-end before marking it done</li>
-          <li>Rotate release sign-off duty across the team on a per-release or per-sprint basis</li>
-          <li>Code review includes verification that test coverage exists and tests pass</li>
-        </ul>
-      </div>
-
-      <div class="pattern-card">
-        <span class="pattern-label">Test Planning</span>
-        <h4>Shift Left Into Design</h4>
-        <ul>
-          <li>Include test strategy as a required section in design reviews and feature proposals</li>
-          <li>Make "tests written and passing" part of the team's Definition of Done</li>
-          <li>Collaborative test plan reviews where QEs coach developers on test strategy thinking</li>
-        </ul>
-      </div>
-
-      <div class="pattern-card">
-        <span class="pattern-label">Automation</span>
-        <h4>Pair, Then Transfer</h4>
-        <ul>
-          <li>Pair QEs with developers during transition to transfer automation knowledge and patterns</li>
-          <li>Developers write tests for their own features — not as an afterthought, but as part of the work</li>
-          <li>Shared ownership of test repos: everyone contributes, everyone reviews</li>
-        </ul>
-      </div>
-
-      <div class="pattern-card">
-        <span class="pattern-label">Pipeline</span>
-        <h4>Document and Rotate</h4>
-        <ul>
-          <li>Document pipeline tribal knowledge <em>now</em> — don't wait until someone transitions</li>
-          <li>Rotate pipeline duty so multiple people understand the CI/CD infrastructure</li>
-          <li>Treat CI configuration as product code: reviewed, tested, and collectively owned</li>
-        </ul>
-      </div>
-
-      <div class="pattern-card">
-        <span class="pattern-label">Release Health</span>
-        <h4>Automate and Share</h4>
-        <ul>
-          <li>Automate regression runs fully — don't rely on someone manually triggering them</li>
-          <li>Share nightly analysis across the team rather than having one person be the single point of contact</li>
-          <li>Build dashboards for release health visibility so anyone can check status</li>
-        </ul>
-      </div>
-
-      <div class="pattern-card">
-        <span class="pattern-label">Failure Analysis</span>
-        <h4>Rotate and Systematize</h4>
-        <ul>
-          <li>Rotate failure triage duty weekly or per-sprint so everyone builds the skill</li>
-          <li>Build dashboards and alerting so failures surface automatically, not through manual checking</li>
-          <li>Establish a blameless failure review process — focus on fixing the system, not finding the person</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== AGENTIC SDLC ===== -->
-<section id="agentic" class="section">
-  <div class="section-inner">
-    <div class="section-header fade-in">
-      <span class="section-icon">🤖</span>
-      <h2>The Agentic SDLC Angle</h2>
-      <p>AI-assisted development is changing how code gets written and tested — and it's reshaping what quality work looks like</p>
-    </div>
-
-    <div class="content-block fade-in" style="margin-bottom: 2rem;">
-      <p>The transition to shared quality ownership is happening alongside another major shift: the adoption of agentic AI tooling across the software development lifecycle. These two transitions are complementary — both move engineers toward higher-value work and away from repetitive manual tasks. Understanding how they interact helps teams plan more effectively.</p>
-    </div>
-
-    <div class="agentic-grid fade-in">
-      <div class="agentic-card">
-        <h4>🧠 Shifting to Domain Expertise</h4>
-        <p>As AI handles more repetitive work — test generation, boilerplate code, routine analysis — engineers shift toward being domain experts. Your value becomes knowing <em>what</em> to test and <em>why</em>, not just writing the test code itself.</p>
-      </div>
-      <div class="agentic-card">
-        <h4>🔬 Automated Quality Signals</h4>
-        <p>Quality agents and code generation tools can assist with test creation, failure analysis, and regression detection. This doesn't eliminate the need for human quality work — it augments it and reduces the manual overhead.</p>
-      </div>
-      <div class="agentic-card">
-        <h4>🤝 Complementary Transitions</h4>
-        <p>Shared quality ownership + agentic tooling both aim at the same thing: moving people toward higher-value work. Teams adopting both should plan them together rather than treating them as separate initiatives.</p>
-      </div>
-      <div class="agentic-card">
-        <h4>📐 Human Judgment Still Matters</h4>
-        <p>AI augments but doesn't replace human judgment. Teams still need to decide which activities need human expertise versus which can be automated — and that decision itself requires deep quality understanding.</p>
       </div>
     </div>
-  </div>
-</section>
+  </article>
 
-<!-- ===== CONVERSATIONS TO HAVE ===== -->
-<section id="conversations" class="section section-alt">
-  <div class="section-inner">
-    <div class="section-header fade-in">
-      <span class="section-icon">💬</span>
-      <h2>Conversations to Have</h2>
-      <p>The transition won't happen through a document alone — it requires deliberate conversations with your team</p>
+  <!-- ===== QE ACTIVITIES TODAY ===== -->
+  <article class="detail-page" data-page="activities">
+    <div class="detail-inner">
+      <div class="detail-header">
+        <span class="section-icon">🔍</span>
+        <h2>QE Activities Today</h2>
+        <p>Before redistributing work, teams need to understand what quality engineers actually do day-to-day</p>
+      </div>
+      <div class="accordion-group">
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span class="accordion-icon">🧪</span>
+            Validation &amp; Verification
+            <span class="accordion-arrow">▾</span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>The core quality gate activities that determine whether features and fixes actually work as intended before they reach customers.</p>
+              <ul>
+                <li><strong>Bug validation</strong> — Confirming reported bugs are reproducible and verifying fixes actually resolve them</li>
+                <li><strong>Feature validation</strong> — End-to-end testing of new features against requirements and acceptance criteria</li>
+                <li><strong>Release sign-off</strong> — Final quality assessment before a release goes out, including downstream release validation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span class="accordion-icon">📋</span>
+            Test Planning &amp; Strategy
+            <span class="accordion-arrow">▾</span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>The strategic work of deciding what to test, how to test it, and where tests should live across the development pipeline.</p>
+              <ul>
+                <li><strong>Test planning for new features</strong> — Designing test approaches for new or updated functionality</li>
+                <li><strong>Test placement decisions</strong> — Determining what gets tested upstream, midstream, or downstream and why</li>
+                <li><strong>Coverage analysis</strong> — Identifying gaps in test coverage and prioritizing what to address</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span class="accordion-icon">⚙️</span>
+            Automation
+            <span class="accordion-arrow">▾</span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>Building and maintaining the automated test infrastructure that catches regressions and validates functionality at scale.</p>
+              <ul>
+                <li><strong>Test automation creation</strong> — Writing new automated tests for features and regression scenarios</li>
+                <li><strong>Automation maintenance</strong> — Keeping existing tests healthy, updating them when features change</li>
+                <li><strong>Downstream test repo management</strong> — Maintaining and enhancing downstream-specific test repositories</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span class="accordion-icon">🔧</span>
+            Pipeline &amp; Infrastructure
+            <span class="accordion-arrow">▾</span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>The CI/CD plumbing that makes automated testing possible — often deeply understood by QEs and nobody else.</p>
+              <ul>
+                <li><strong>Jenkins pipeline management</strong> — Configuring, maintaining, and updating CI/CD pipelines for test execution</li>
+                <li><strong>Pipeline configuration</strong> — Adding new test suites to pipelines, managing execution order and triggers</li>
+                <li><strong>Regression run orchestration</strong> — Scheduling and managing full regression runs across environments</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span class="accordion-icon">📊</span>
+            Release Health
+            <span class="accordion-arrow">▾</span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>Ongoing monitoring and assessment of release readiness — often the early warning system that catches problems before they ship.</p>
+              <ul>
+                <li><strong>Full regression runs</strong> — Regular (often weekly) complete test suite execution to assess release health</li>
+                <li><strong>Release status checking</strong> — Synthesizing test results into a clear picture of where the release stands</li>
+                <li><strong>CVE-driven testing</strong> — Security vulnerability validation, typically QE-led with developer support</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span class="accordion-icon">🔎</span>
+            Failure Analysis
+            <span class="accordion-arrow">▾</span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>The investigative work of understanding why tests fail — distinguishing real bugs from flakes, infrastructure issues, and environmental problems.</p>
+              <ul>
+                <li><strong>Test failure triage</strong> — Analyzing nightly and CI failures to determine root cause and severity</li>
+                <li><strong>Root cause investigation</strong> — Deep dives into complex failures that span multiple components</li>
+                <li><strong>Flake management</strong> — Identifying, tracking, and resolving intermittent test failures</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
-    <div class="convo-cards fade-in">
+  </article>
 
-      <div class="convo-card">
-        <div class="convo-number">1</div>
-        <div class="convo-content">
-          <h3>The Knowledge Map</h3>
-          <p>Before you can redistribute quality work, you need to understand where the knowledge lives. Which QE activities are well-documented? Which exist only in someone's head? Who are the single points of failure? This conversation surfaces the risks you don't know you have.</p>
-          <div class="callout">
-            <p><strong>💡 Practical tip:</strong> Start with a simple spreadsheet: activity | who knows it | documented? | priority. You'll be surprised how much lives in one person's head.</p>
-          </div>
-        </div>
+  <!-- ===== REDISTRIBUTION PATTERNS ===== -->
+  <article class="detail-page" data-page="patterns">
+    <div class="detail-inner">
+      <div class="detail-header">
+        <span class="section-icon">🧩</span>
+        <h2>Redistribution Patterns</h2>
+        <p>Practical approaches that teams have used to absorb quality work — not prescriptions, but patterns to adapt</p>
       </div>
+      <div class="pattern-grid">
 
-      <div class="convo-card">
-        <div class="convo-number">2</div>
-        <div class="convo-content">
-          <h3>The Responsibility Matrix</h3>
-          <p>For each QE activity your team relies on, decide who will own it going forward. This doesn't need to be a heavyweight RACI exercise — but it does need to be explicit. Ambiguous ownership is worse than no ownership.</p>
-          <div class="callout">
-            <p><strong>💡 Practical tip:</strong> Don't over-engineer this. A shared doc with names next to activities is enough to start. The point is making ownership visible, not creating a bureaucratic artifact.</p>
-          </div>
+        <div class="pattern-card">
+          <span class="pattern-label">Validation</span>
+          <h4>Developers Own What They Ship</h4>
+          <ul>
+            <li>Feature developers validate their own work end-to-end before marking it done</li>
+            <li>Rotate release sign-off duty across the team on a per-release or per-sprint basis</li>
+            <li>Code review includes verification that test coverage exists and tests pass</li>
+          </ul>
         </div>
-      </div>
 
-      <div class="convo-card">
-        <div class="convo-number">3</div>
-        <div class="convo-content">
-          <h3>The Timeline</h3>
-          <p>Don't try to shift everything at once. Some activities are more critical, more risky, or more time-sensitive than others. Work with your team to establish a priority order and a realistic timeline that won't overwhelm anyone.</p>
-          <div class="callout">
-            <p><strong>💡 Practical tip:</strong> Start with the activities that have the most bus-factor risk, not the ones that are easiest. If only one person knows the Jenkins pipeline, that's your first priority.</p>
-          </div>
+        <div class="pattern-card">
+          <span class="pattern-label">Test Planning</span>
+          <h4>Shift Left Into Design</h4>
+          <ul>
+            <li>Include test strategy as a required section in design reviews and feature proposals</li>
+            <li>Make "tests written and passing" part of the team's Definition of Done</li>
+            <li>Collaborative test plan reviews where QEs coach developers on test strategy thinking</li>
+          </ul>
         </div>
-      </div>
 
-      <div class="convo-card">
-        <div class="convo-number">4</div>
-        <div class="convo-content">
-          <h3>The Safety Net</h3>
-          <p>How will you know if quality is slipping during the transition? What does your team's quality bar look like, and how will you measure it? Identify the metrics and early warning signs that tell you whether the new model is working.</p>
-          <div class="callout">
-            <p><strong>💡 Practical tip:</strong> If you can't answer "how will we know quality is slipping?" — that's your first conversation. Define it before you need it.</p>
-          </div>
+        <div class="pattern-card">
+          <span class="pattern-label">Automation</span>
+          <h4>Pair, Then Transfer</h4>
+          <ul>
+            <li>Pair QEs with developers during transition to transfer automation knowledge and patterns</li>
+            <li>Developers write tests for their own features — not as an afterthought, but as part of the work</li>
+            <li>Shared ownership of test repos: everyone contributes, everyone reviews</li>
+          </ul>
         </div>
-      </div>
 
-      <div class="convo-card">
-        <div class="convo-number">5</div>
-        <div class="convo-content">
-          <h3>The Support Structure</h3>
-          <p>What training or pairing is needed for developers taking on new quality responsibilities? Who mentors whom? How do you set people up for success rather than just handing them new work and hoping for the best?</p>
-          <div class="callout">
-            <p><strong>💡 Practical tip:</strong> The best knowledge transfer is working together, not documentation handoffs. Pair QEs with developers on real tasks during the transition period.</p>
-          </div>
+        <div class="pattern-card">
+          <span class="pattern-label">Pipeline</span>
+          <h4>Document and Rotate</h4>
+          <ul>
+            <li>Document pipeline tribal knowledge <em>now</em> — don't wait until someone transitions</li>
+            <li>Rotate pipeline duty so multiple people understand the CI/CD infrastructure</li>
+            <li>Treat CI configuration as product code: reviewed, tested, and collectively owned</li>
+          </ul>
         </div>
-      </div>
 
+        <div class="pattern-card">
+          <span class="pattern-label">Release Health</span>
+          <h4>Automate and Share</h4>
+          <ul>
+            <li>Automate regression runs fully — don't rely on someone manually triggering them</li>
+            <li>Share nightly analysis across the team rather than having one person be the single point of contact</li>
+            <li>Build dashboards for release health visibility so anyone can check status</li>
+          </ul>
+        </div>
+
+        <div class="pattern-card">
+          <span class="pattern-label">Failure Analysis</span>
+          <h4>Rotate and Systematize</h4>
+          <ul>
+            <li>Rotate failure triage duty weekly or per-sprint so everyone builds the skill</li>
+            <li>Build dashboards and alerting so failures surface automatically, not through manual checking</li>
+            <li>Establish a blameless failure review process — focus on fixing the system, not finding the person</li>
+          </ul>
+        </div>
+
+      </div>
     </div>
-  </div>
-</section>
+  </article>
 
-<!-- ===== TEAM READINESS CHECKLIST ===== -->
-<section id="checklist" class="section checklist-section">
-  <div class="section-inner">
-    <div class="section-header fade-in">
-      <span class="section-icon">✅</span>
-      <h2>Team Readiness Checklist</h2>
-      <p>Work through these items with your team. Download the checklist to track progress offline.</p>
+  <!-- ===== AGENTIC SDLC ===== -->
+  <article class="detail-page" data-page="agentic">
+    <div class="detail-inner">
+      <div class="detail-header">
+        <span class="section-icon">🤖</span>
+        <h2>The Agentic SDLC Angle</h2>
+        <p>AI-assisted development is changing how code gets written and tested — and it's reshaping what quality work looks like</p>
+      </div>
+
+      <div class="content-block" style="margin-bottom: 2rem;">
+        <p>The transition to shared quality ownership is happening alongside another major shift: the adoption of agentic AI tooling across the software development lifecycle. These two transitions are complementary — both move engineers toward higher-value work and away from repetitive manual tasks. Understanding how they interact helps teams plan more effectively.</p>
+      </div>
+
+      <div class="agentic-grid">
+        <div class="agentic-card">
+          <h4>Shifting to Domain Expertise</h4>
+          <p>As AI handles more repetitive work — test generation, boilerplate code, routine analysis — engineers shift toward being domain experts. Your value becomes knowing <em>what</em> to test and <em>why</em>, not just writing the test code itself.</p>
+        </div>
+        <div class="agentic-card">
+          <h4>Automated Quality Signals</h4>
+          <p>Quality agents and code generation tools can assist with test creation, failure analysis, and regression detection. This doesn't eliminate the need for human quality work — it augments it and reduces the manual overhead.</p>
+        </div>
+        <div class="agentic-card">
+          <h4>Complementary Transitions</h4>
+          <p>Shared quality ownership + agentic tooling both aim at the same thing: moving people toward higher-value work. Teams adopting both should plan them together rather than treating them as separate initiatives.</p>
+        </div>
+        <div class="agentic-card">
+          <h4>Human Judgment Still Matters</h4>
+          <p>AI augments but doesn't replace human judgment. Teams still need to decide which activities need human expertise versus which can be automated — and that decision itself requires deep quality understanding.</p>
+        </div>
+      </div>
     </div>
-    <div class="fade-in">
+  </article>
+
+  <!-- ===== CONVERSATIONS TO HAVE ===== -->
+  <article class="detail-page" data-page="conversations">
+    <div class="detail-inner">
+      <div class="detail-header">
+        <span class="section-icon">💬</span>
+        <h2>Conversations to Have</h2>
+        <p>The transition won't happen through a document alone — it requires deliberate conversations with your team</p>
+      </div>
+      <div class="convo-cards">
+
+        <div class="convo-card">
+          <div class="convo-number">1</div>
+          <div class="convo-content">
+            <h3>The Knowledge Map</h3>
+            <p>Before you can redistribute quality work, you need to understand where the knowledge lives. Which QE activities are well-documented? Which exist only in someone's head? Who are the single points of failure? This conversation surfaces the risks you don't know you have.</p>
+            <div class="callout">
+              <p><strong>Practical tip:</strong> Start with a simple spreadsheet: activity | who knows it | documented? | priority. You'll be surprised how much lives in one person's head.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="convo-card">
+          <div class="convo-number">2</div>
+          <div class="convo-content">
+            <h3>The Responsibility Matrix</h3>
+            <p>For each QE activity your team relies on, decide who will own it going forward. This doesn't need to be a heavyweight RACI exercise — but it does need to be explicit. Ambiguous ownership is worse than no ownership.</p>
+            <div class="callout">
+              <p><strong>Practical tip:</strong> Don't over-engineer this. A shared doc with names next to activities is enough to start. The point is making ownership visible, not creating a bureaucratic artifact.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="convo-card">
+          <div class="convo-number">3</div>
+          <div class="convo-content">
+            <h3>The Timeline</h3>
+            <p>Don't try to shift everything at once. Some activities are more critical, more risky, or more time-sensitive than others. Work with your team to establish a priority order and a realistic timeline that won't overwhelm anyone.</p>
+            <div class="callout">
+              <p><strong>Practical tip:</strong> Start with the activities that have the most bus-factor risk, not the ones that are easiest. If only one person knows the Jenkins pipeline, that's your first priority.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="convo-card">
+          <div class="convo-number">4</div>
+          <div class="convo-content">
+            <h3>The Safety Net</h3>
+            <p>How will you know if quality is slipping during the transition? What does your team's quality bar look like, and how will you measure it? Identify the metrics and early warning signs that tell you whether the new model is working.</p>
+            <div class="callout">
+              <p><strong>Practical tip:</strong> If you can't answer "how will we know quality is slipping?" — that's your first conversation. Define it before you need it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="convo-card">
+          <div class="convo-number">5</div>
+          <div class="convo-content">
+            <h3>The Support Structure</h3>
+            <p>What training or pairing is needed for developers taking on new quality responsibilities? Who mentors whom? How do you set people up for success rather than just handing them new work and hoping for the best?</p>
+            <div class="callout">
+              <p><strong>Practical tip:</strong> The best knowledge transfer is working together, not documentation handoffs. Pair QEs with developers on real tasks during the transition period.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </article>
+
+  <!-- ===== TEAM READINESS CHECKLIST ===== -->
+  <article class="detail-page" data-page="checklist">
+    <div class="detail-inner">
+      <div class="detail-header">
+        <span class="section-icon">✅</span>
+        <h2>Team Readiness Checklist</h2>
+        <p>Work through these items with your team. Progress is saved in your browser.</p>
+      </div>
 
       <div class="checklist-group">
         <h3>Discovery &amp; Assessment</h3>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-1">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Identified all QE activities currently performed on the team</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-2">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Mapped tribal knowledge — documented what's in people's heads</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-3">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Had 1:1 conversations with QEs about their career preferences</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-4">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Identified which QE activities are automation candidates</span>
@@ -443,22 +450,22 @@
 
       <div class="checklist-group">
         <h3>Planning &amp; Structure</h3>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-5">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Created a responsibility matrix for QE activities going forward</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-6">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Established a rotation plan for failure triage and release duties</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-7">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Set a realistic timeline for redistribution (not everything at once)</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-8">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Defined the team's quality bar and how to measure it</span>
@@ -467,22 +474,22 @@
 
       <div class="checklist-group">
         <h3>Knowledge Transfer</h3>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-9">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Planned knowledge transfer sessions between QEs and developers</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-10">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Reviewed test infrastructure documentation (or lack thereof)</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-11">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Reviewed CI/CD pipeline ownership and documentation</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-12">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Identified mentorship and pairing opportunities during transition</span>
@@ -491,95 +498,98 @@
 
       <div class="checklist-group">
         <h3>Communication &amp; Follow-through</h3>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-13">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Updated team Definition of Done to include quality activities</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-14">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Communicated expectations to the full team</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-15">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Scheduled check-in points to assess how the transition is going</span>
         </div>
-        <div class="checklist-item">
+        <div class="checklist-item" data-key="c-16">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Identified early warning signs that quality is slipping</span>
         </div>
       </div>
 
+      <div class="checklist-progress">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-text" id="progress-text">0 of 16 complete</span>
+      </div>
+
       <div class="checklist-actions">
-        <button id="download-checklist" class="btn btn-primary">📥 Download Checklist</button>
-        <button id="reset-checklist" class="btn btn-secondary">↺ Reset</button>
+        <button id="download-checklist" class="btn btn-primary">Download Checklist</button>
+        <button id="reset-checklist" class="btn btn-secondary">Reset</button>
       </div>
 
     </div>
-  </div>
-</section>
+  </article>
 
-<!-- ===== ANTI-PATTERNS ===== -->
-<section id="antipatterns" class="section section-alt">
-  <div class="section-inner">
-    <div class="section-header fade-in">
-      <span class="section-icon">⚠️</span>
-      <h2>Anti-patterns</h2>
-      <p>Common mistakes teams make during the transition — and how to recognize them early</p>
+  <!-- ===== ANTI-PATTERNS ===== -->
+  <article class="detail-page" data-page="antipatterns">
+    <div class="detail-inner">
+      <div class="detail-header">
+        <span class="section-icon">⚠️</span>
+        <h2>Anti-patterns</h2>
+        <p>Common mistakes teams make during the transition — and how to recognize them early</p>
+      </div>
+      <div class="antipattern-grid">
+
+        <div class="antipattern-card">
+          <span class="ap-icon">🏷️</span>
+          <h4>"Just Change the Title"</h4>
+          <p>Converting QEs to SEs on paper without actually redistributing the work. Same person, same tasks, different title. If the same individual is still doing all the quality work, nothing has actually changed.</p>
+        </div>
+
+        <div class="antipattern-card">
+          <span class="ap-icon">🚛</span>
+          <h4>"The Dump Truck"</h4>
+          <p>Piling all QE work onto remaining quality engineers or a single person instead of distributing it across the team. This creates burnout, resentment, and a worse version of the old model.</p>
+        </div>
+
+        <div class="antipattern-card">
+          <span class="ap-icon">🤷</span>
+          <h4>"We'll Figure It Out Later"</h4>
+          <p>Not having deliberate conversations about knowledge transfer before people transition roles. By the time you realize you need the knowledge, the person who had it has moved on.</p>
+        </div>
+
+        <div class="antipattern-card">
+          <span class="ap-icon">👻</span>
+          <h4>"Quality Is Someone Else's Problem"</h4>
+          <p>Developers assuming quality work will magically happen without explicit ownership assignment. If nobody is named as responsible, the work simply won't get done — until a bug reaches production.</p>
+        </div>
+
+        <div class="antipattern-card">
+          <span class="ap-icon">💥</span>
+          <h4>"Big Bang Migration"</h4>
+          <p>Trying to redistribute everything simultaneously instead of phasing the transition deliberately. Overwhelming the team with too many changes at once is a recipe for dropped balls and quality regressions.</p>
+        </div>
+
+        <div class="antipattern-card">
+          <span class="ap-icon">🔒</span>
+          <h4>"The Knowledge Silo"</h4>
+          <p>Letting critical QE knowledge walk out the door without documentation or pairing sessions. Tribal knowledge that isn't transferred is tribal knowledge that's lost — permanently.</p>
+        </div>
+
+      </div>
     </div>
-    <div class="antipattern-grid fade-in">
+  </article>
 
-      <div class="antipattern-card">
-        <span class="ap-icon">🏷️</span>
-        <h4>"Just Change the Title"</h4>
-        <p>Converting QEs to SEs on paper without actually redistributing the work. Same person, same tasks, different title. If the same individual is still doing all the quality work, nothing has actually changed.</p>
-      </div>
-
-      <div class="antipattern-card">
-        <span class="ap-icon">🚛</span>
-        <h4>"The Dump Truck"</h4>
-        <p>Piling all QE work onto remaining quality engineers or a single person instead of distributing it across the team. This creates burnout, resentment, and a worse version of the old model.</p>
-      </div>
-
-      <div class="antipattern-card">
-        <span class="ap-icon">🤷</span>
-        <h4>"We'll Figure It Out Later"</h4>
-        <p>Not having deliberate conversations about knowledge transfer before people transition roles. By the time you realize you need the knowledge, the person who had it has moved on.</p>
-      </div>
-
-      <div class="antipattern-card">
-        <span class="ap-icon">👻</span>
-        <h4>"Quality Is Someone Else's Problem"</h4>
-        <p>Developers assuming quality work will magically happen without explicit ownership assignment. If nobody is named as responsible, the work simply won't get done — until a bug reaches production.</p>
-      </div>
-
-      <div class="antipattern-card">
-        <span class="ap-icon">💥</span>
-        <h4>"Big Bang Migration"</h4>
-        <p>Trying to redistribute everything simultaneously instead of phasing the transition deliberately. Overwhelming the team with too many changes at once is a recipe for dropped balls and quality regressions.</p>
-      </div>
-
-      <div class="antipattern-card">
-        <span class="ap-icon">🔒</span>
-        <h4>"The Knowledge Silo"</h4>
-        <p>Letting critical QE knowledge walk out the door without documentation or pairing sessions. Tribal knowledge that isn't transferred is tribal knowledge that's lost — permanently.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
+</div>
 
 <!-- ===== FOOTER ===== -->
 <footer class="footer">
   <p>Shared Quality Ownership Enablement Guide</p>
   <p>2026</p>
 </footer>
-
-<!-- ===== BACK TO TOP ===== -->
-<button class="back-to-top" aria-label="Back to top">↑</button>
 
 </body>
 </html>
