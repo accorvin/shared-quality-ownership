@@ -1,5 +1,7 @@
 # Shared Quality Ownership — Enablement Guide
 
+**[View the live site →](https://accorvin.github.io/shared-quality-ownership/)**
+
 A static, interactive webapp to help engineering teams navigate the transition from dedicated quality engineering to shared quality responsibility.
 
 ## Who It's For
