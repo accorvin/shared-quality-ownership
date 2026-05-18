@@ -117,6 +117,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // --- Info tooltips ---
+  const pageNames_display = {
+    'the-shift': 'The Shift',
+    'activities': 'QE Activities',
+    'patterns': 'Redistribution Patterns',
+    'agentic': 'Agentic SDLC',
+    'conversations': 'Conversations to Have',
+    'checklist': 'Checklist',
+    'antipatterns': 'Anti-patterns'
+  };
+
+  document.querySelectorAll('.info-tip').forEach(tip => {
+    const text = tip.dataset.tooltip;
+    const link = tip.dataset.link;
+    const tooltip = document.createElement('div');
+    tooltip.className = 'tooltip';
+    tooltip.innerHTML = text + (link
+      ? `<br><a href="#${link}" class="tooltip-link">Go to ${pageNames_display[link] || link} →</a>`
+      : '');
+    tip.appendChild(tooltip);
+
+    tip.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasActive = tip.classList.contains('active');
+      document.querySelectorAll('.info-tip.active').forEach(t => t.classList.remove('active'));
+      if (!wasActive) tip.classList.add('active');
+    });
+  });
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.info-tip.active').forEach(t => t.classList.remove('active'));
+  });
+
   // --- Checklist with localStorage ---
   const STORAGE_KEY = 'sqo-checklist';
 
@@ -149,7 +182,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cb) cb.checked = true;
     }
 
-    item.addEventListener('click', () => {
+    item.addEventListener('click', (e) => {
+      if (e.target.closest('.info-tip')) return;
       item.classList.toggle('checked');
       const cb = item.querySelector('input[type="checkbox"]');
       if (cb) cb.checked = item.classList.contains('checked');
