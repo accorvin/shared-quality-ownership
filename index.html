@@ -101,7 +101,7 @@
         <p>Our QE teams have historically been staffed differently from traditional quality organizations. Many of our quality engineers already focus heavily on automation, writing code, and building test infrastructure — work that looks a lot like software engineering. Over time, this led to individual, one-off role changes as people moved into SE positions. This program formalizes that pattern into a deliberate, holistic process rather than handling it case by case.</p>
 
         <h3>What This Program Is</h3>
-        <p>This is a voluntary transition pathway for quality engineers who are already performing software engineering work — or who want to move in that direction — to formally transition into an SE role. Participation is entirely voluntary. Choosing not to apply has no negative impact on your current role, and there are no short-term plans to eliminate the QE role.</p>
+        <p>This is a voluntary transition pathway for quality engineers who are already performing software engineering work — or who want to move in that direction — to formally transition into an SE role. Participation is entirely voluntary. Choosing not to apply has no negative impact on your current role. The QE role is not being eliminated.</p>
         <p>This is not a title change. The intent is for people who transition to actually move into the software engineering job family, with responsibilities that align with other SEs on the team. If someone is still primarily doing QE work, the transition isn't the right fit yet.</p>
 
         <h3>What Changes for the Team</h3>
@@ -109,7 +109,7 @@
         <p>For teams where some QEs transition and others stay, managers need to actively prevent the remaining QEs from absorbing all the quality work by default. The goal is distribution across the team, not concentration onto fewer people.</p>
 
         <h3>The Agentic SDLC Changes the Equation</h3>
-        <p>This transition is happening alongside the adoption of agentic AI tooling across the SDLC. Quality and codegen agents will absorb much of the manual, repetitive quality work — test generation, routine failure analysis, regression detection. As this tooling matures, people's roles shift toward being domain experts who direct and review agent output, rather than doing all the manual work themselves. These two transitions are complementary and should be planned together.</p>
+        <p>This transition is happening alongside the adoption of agentic AI tooling across the SDLC. The practical shift is from operating quality gates manually — triggering test runs, triaging failures by hand, manually validating releases — to automating those gates via agents. Engineers move from executing quality processes to defining, configuring, and reviewing them. These two transitions affect the same workflows and should be planned together.</p>
 
         <div class="callout">
           <p><strong>Key point:</strong> Quality doesn't go away — it gets distributed. Every engineer owns the quality of what they ship, supported by better tooling and shared team practices.</p>
@@ -324,25 +324,25 @@
       </div>
 
       <div class="content-block" style="margin-bottom: 2rem;">
-        <p>The transition to shared quality ownership is happening alongside another major shift: the adoption of agentic AI tooling across the software development lifecycle. These two transitions are complementary — both move engineers toward higher-value work and away from repetitive manual tasks. Understanding how they interact helps teams plan more effectively.</p>
+        <p>The core shift is from operating quality gates manually to automating them via agents. Instead of an engineer manually triggering regression runs, triaging nightly failures, or validating release candidates by hand, agents handle the execution while engineers define the criteria, review the results, and make judgment calls. This changes what quality work looks like day-to-day — not whether it gets done.</p>
       </div>
 
       <div class="agentic-grid">
         <div class="agentic-card">
-          <h4>Shifting to Domain Expertise</h4>
-          <p>As AI handles more repetitive work — test generation, boilerplate code, routine analysis — engineers shift toward being domain experts. Your value becomes knowing <em>what</em> to test and <em>why</em>, not just writing the test code itself.</p>
+          <h4>Manual Gates → Automated Gates</h4>
+          <p>Quality gates that were previously operated by hand — triggering test suites, checking regression results, validating builds — can be automated via agents. Engineers shift from running these processes to configuring and reviewing them.</p>
         </div>
         <div class="agentic-card">
-          <h4>Automated Quality Signals</h4>
-          <p>Quality agents and code generation tools can assist with test creation, failure analysis, and regression detection. This doesn't eliminate the need for human quality work — it augments it and reduces the manual overhead.</p>
+          <h4>Define, Don't Execute</h4>
+          <p>The engineering skill shifts from executing quality processes to defining them: what should the agent check, what thresholds matter, what failures need human review vs. automated handling. Domain expertise becomes more important, not less.</p>
         </div>
         <div class="agentic-card">
           <h4>Plan These Together</h4>
-          <p>The quality ownership shift and agentic tooling adoption are happening at the same time and affect the same workflows. Teams should plan them as one transition — how work gets redistributed depends on what the tooling can realistically absorb.</p>
+          <p>The quality ownership shift and agentic tooling adoption affect the same workflows. How work gets redistributed across the team depends on which quality gates your team can realistically automate today vs. which still need manual operation.</p>
         </div>
         <div class="agentic-card">
-          <h4>Human Judgment Still Matters</h4>
-          <p>AI augments but doesn't replace human judgment. Teams still need to decide which activities need human expertise versus which can be automated — and that decision itself requires deep quality understanding.</p>
+          <h4>Automate Incrementally</h4>
+          <p>Not every quality gate is ready for automation. Start with the most repetitive, well-defined processes — nightly triage, regression triggers, build validation — and keep human judgment on test strategy, edge case analysis, and release decisions.</p>
         </div>
       </div>
     </div>
@@ -385,8 +385,9 @@
           <div class="convo-content">
             <h3>The Timeline</h3>
             <p>Don't try to shift everything at once. Some activities are more critical, more risky, or more time-sensitive than others. Work with your team to establish a priority order and a realistic timeline that won't overwhelm anyone.</p>
+            <p>As a rough guide: expect each activity category (e.g., failure triage, pipeline ownership, release sign-off) to take 4-8 weeks to fully transfer, including pairing, documentation, and at least one full cycle with the new owner operating independently. Most teams should plan for 3-6 months to redistribute all quality activities, depending on team size and how many categories are in play.</p>
             <div class="callout">
-              <p><strong>Practical tip:</strong> Start with the activities that have the most bus-factor risk, not the ones that are easiest. If only one person knows the Jenkins pipeline, that's your first priority.</p>
+              <p><strong>Practical tip:</strong> Start with the activities that have the most bus-factor risk, not the ones that are easiest. If only one person knows the Jenkins pipeline, that's your first priority. Plan to transfer one or two categories at a time, not all at once.</p>
             </div>
           </div>
         </div>
@@ -409,6 +410,17 @@
             <p>What training or pairing is needed for developers taking on new quality responsibilities? Who mentors whom? How do you set people up for success rather than just handing them new work and hoping for the best?</p>
             <div class="callout">
               <p><strong>Practical tip:</strong> The best knowledge transfer is working together, not documentation handoffs. Pair QEs with developers on real tasks during the transition period.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="convo-card">
+          <div class="convo-number">6</div>
+          <div class="convo-content">
+            <h3>Cross-Team Dependencies</h3>
+            <p>Some QE work doesn't live within a single team. Shared test infrastructure, cross-component release validation, and downstream test repos often span team boundaries. If a QE was the glue between your team and another — coordinating integration tests, managing shared pipelines, or owning cross-team regression suites — that work needs explicit ownership too.</p>
+            <div class="callout">
+              <p><strong>Practical tip:</strong> Map which quality activities touch other teams. For each one, decide: does ownership stay with your team, move to the other team, or become a shared rotation? Have this conversation with the other team's lead, not just within your own team.</p>
             </div>
           </div>
         </div>
