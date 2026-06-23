@@ -6,8 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const nextLink = document.getElementById('next-link');
 
   const pageOrder = [
-    'the-shift', 'activities', 'patterns', 'agentic',
-    'conversations', 'checklist', 'antipatterns'
+    'the-shift', 'activities', 'patterns', 'antipatterns',
+    'agentic', 'conversations', 'checklist'
   ];
 
   const pageNames = {

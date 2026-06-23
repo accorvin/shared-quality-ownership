@@ -286,7 +286,19 @@ body.detail-active .navbar { display: none; }
 }
 .check-box svg { opacity: 0; transition: var(--transition); }
 .checklist-item.checked .check-box svg { opacity: 1; }
-.check-label { color: var(--rh-gray-700); font-size: .95rem; line-height: 1.5; }
+.check-label { color: var(--rh-gray-700); font-size: .95rem; line-height: 1.5; flex: 1; }
+.role-tags { display: flex; gap: .35rem; flex-shrink: 0; flex-wrap: wrap; }
+.role-tag {
+  font-size: .65rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .04em; padding: .15rem .5rem; border-radius: 4px;
+  white-space: nowrap;
+}
+.role-tag.manager { background: #fce4ec; color: #c62828; }
+.role-tag.staff-lead { background: #e3f2fd; color: #1565c0; }
+.role-tag.team { background: #e8f5e9; color: #2e7d32; }
+.checklist-group .phase-desc {
+  font-size: .85rem; color: var(--rh-gray-500); margin: -.5rem 0 1rem;
+}
 .checklist-item.checked .check-label {
   text-decoration: line-through; color: var(--rh-gray-400);
 }

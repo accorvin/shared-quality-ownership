@@ -48,6 +48,11 @@
           <h3>Redistribution Patterns</h3>
           <p>How teams can absorb quality work</p>
         </a>
+        <a href="#antipatterns" class="topic-card" data-target="antipatterns">
+          <span class="card-icon">⚠️</span>
+          <h3>Anti-patterns</h3>
+          <p>Common mistakes to avoid</p>
+        </a>
         <a href="#agentic" class="topic-card" data-target="agentic">
           <span class="card-icon">🤖</span>
           <h3>The Agentic SDLC</h3>
@@ -62,11 +67,6 @@
           <span class="card-icon">✅</span>
           <h3>Team Readiness Checklist</h3>
           <p>Assess your team's preparedness</p>
-        </a>
-        <a href="#antipatterns" class="topic-card" data-target="antipatterns">
-          <span class="card-icon">⚠️</span>
-          <h3>Anti-patterns</h3>
-          <p>Common mistakes to avoid</p>
         </a>
       </div>
     </div>
@@ -314,6 +314,51 @@
     </div>
   </article>
 
+  <!-- ===== ANTI-PATTERNS ===== -->
+  <article class="detail-page" data-page="antipatterns">
+    <div class="detail-inner">
+      <div class="detail-header">
+        <span class="section-icon">⚠️</span>
+        <h2>Anti-patterns</h2>
+        <p>Common mistakes teams make during the transition — and how to recognize them early</p>
+      </div>
+      <div class="antipattern-grid">
+
+        <div class="antipattern-card">
+          <span class="ap-icon">🏷️</span>
+          <h4>"Just Change the Title"</h4>
+          <p>Converting QEs to SEs on paper without actually redistributing the work. Same person, same tasks, different title. If the same individual is still doing all the quality work, nothing has actually changed.</p>
+        </div>
+
+        <div class="antipattern-card">
+          <span class="ap-icon">🚛</span>
+          <h4>"The Dump Truck"</h4>
+          <p>Piling all QE work onto remaining quality engineers or a single person instead of distributing it across the team. This creates burnout, resentment, and a worse version of the old model.</p>
+        </div>
+
+        <div class="antipattern-card">
+          <span class="ap-icon">📈</span>
+          <h4>"Same Output, More Work"</h4>
+          <p>The team absorbs quality responsibilities — test planning, failure triage, release sign-off — but nobody adjusts feature velocity expectations with leadership. People burn out trying to do both at the same pace.</p>
+        </div>
+
+        <div class="antipattern-card">
+          <span class="ap-icon">👻</span>
+          <h4>"Quality Is Someone Else's Problem"</h4>
+          <p>Developers assuming quality work will magically happen without explicit ownership assignment. If nobody is named as responsible, the work simply won't get done — until a bug reaches production.</p>
+        </div>
+
+        <div class="antipattern-card">
+          <span class="ap-icon">💥</span>
+          <h4>"Big Bang Migration"</h4>
+          <p>Trying to redistribute everything simultaneously instead of phasing the transition deliberately. Overwhelming the team with too many changes at once is a recipe for dropped balls and quality regressions.</p>
+        </div>
+
+
+      </div>
+    </div>
+  </article>
+
   <!-- ===== AGENTIC SDLC ===== -->
   <article class="detail-page" data-page="agentic">
     <div class="detail-inner">
@@ -374,8 +419,9 @@
           <div class="convo-content">
             <h3>The Responsibility Matrix</h3>
             <p>For each QE activity your team relies on, decide who will own it going forward. This doesn't need to be a heavyweight RACI exercise — but it does need to be explicit. Ambiguous ownership is worse than no ownership.</p>
+            <p>We recommend a clear split: <strong>managers are accountable</strong> for ensuring their team achieves this shift — it's a management deliverable, not something that happens organically. <strong>Staff engineers and team leads are responsible</strong> for driving it technically — designing how quality gets embedded into the team's architecture, workflows, and development practices.</p>
             <div class="callout">
-              <p><strong>Practical tip:</strong> Don't over-engineer this. A shared doc with names next to activities is enough to start. The point is making ownership visible, not creating a bureaucratic artifact.</p>
+              <p><strong>Practical tip:</strong> Managers should treat quality redistribution as a tracked deliverable, not a background hope. Staff engineers and leads should look for concrete leverage points: CI pipeline standards, review checklists, test architecture decisions. The shift sticks when it's built into the system, not just agreed to in a meeting.</p>
             </div>
           </div>
         </div>
@@ -407,9 +453,9 @@
           <div class="convo-number">5</div>
           <div class="convo-content">
             <h3>The Support Structure</h3>
-            <p>What training or pairing is needed for developers taking on new quality responsibilities? Who mentors whom? How do you set people up for success rather than just handing them new work and hoping for the best?</p>
+            <p>What training or pairing is needed for developers taking on new quality responsibilities? And just as importantly — what training do quality engineers transitioning into software engineering roles need? The transition goes both directions: developers need to learn testing practices, and QEs moving into SE roles may need support ramping up on areas like feature development, code review, or architecture work. Who mentors whom? How do you set people up for success rather than just handing them new work and hoping for the best?</p>
             <div class="callout">
-              <p><strong>Practical tip:</strong> The best knowledge transfer is working together, not documentation handoffs. Pair QEs with developers on real tasks during the transition period.</p>
+              <p><strong>Practical tip:</strong> The best knowledge transfer is working together, not documentation handoffs. Pair QEs with developers on real tasks during the transition period — and give QEs moving into SE roles the same pairing and ramp-up support you'd give any new team member.</p>
             </div>
           </div>
         </div>
@@ -439,114 +485,112 @@
       </div>
 
       <div class="checklist-group">
-        <h3>Discovery &amp; Assessment</h3>
-        <div class="checklist-item" data-key="c-1">
+        <h3>Phase 1: Understand</h3>
+        <p class="phase-desc">Start here — take stock of what your team's quality work actually looks like today.</p>
+        <div class="checklist-item" data-key="p1-1">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Identified all QE activities currently performed on the team</span>
+          <span class="role-tags"><span class="role-tag manager">Manager</span><span class="role-tag staff-lead">Staff/Lead</span></span>
           <span class="info-tip" data-tooltip="Use the QE Activities taxonomy as a starting point, then add anything specific to your team." data-link="activities">i</span>
         </div>
-        <div class="checklist-item" data-key="c-2">
+        <div class="checklist-item" data-key="p1-2">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Mapped tribal knowledge — documented what's in people's heads</span>
+          <span class="check-label">Mapped tribal knowledge and documented single points of failure</span>
+          <span class="role-tags"><span class="role-tag staff-lead">Staff/Lead</span></span>
           <span class="info-tip" data-tooltip="The Knowledge Map conversation guides you through surfacing undocumented expertise and single points of failure." data-link="conversations">i</span>
         </div>
-        <div class="checklist-item" data-key="c-4">
+        <div class="checklist-item" data-key="p1-3">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Identified which QE activities are automation candidates</span>
+          <span class="check-label">Identified which QE activities are automation candidates vs. need human redistribution</span>
+          <span class="role-tags"><span class="role-tag staff-lead">Staff/Lead</span></span>
           <span class="info-tip" data-tooltip="Consider what agentic tooling can realistically absorb today vs. what needs human redistribution." data-link="agentic">i</span>
         </div>
       </div>
 
       <div class="checklist-group">
-        <h3>Planning &amp; Structure</h3>
-        <div class="checklist-item" data-key="c-5">
+        <h3>Phase 2: Plan</h3>
+        <p class="phase-desc">Design the transition — who owns what, on what timeline, and how you'll know it's working.</p>
+        <div class="checklist-item" data-key="p2-1">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="check-label">Created a responsibility matrix for QE activities going forward</span>
+          <span class="role-tags"><span class="role-tag manager">Manager</span><span class="role-tag staff-lead">Staff/Lead</span></span>
           <span class="info-tip" data-tooltip="The Responsibility Matrix conversation walks through assigning explicit ownership for each QE activity." data-link="conversations">i</span>
         </div>
-        <div class="checklist-item" data-key="c-6">
+        <div class="checklist-item" data-key="p2-2">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Established a rotation plan for failure triage and release duties</span>
-          <span class="info-tip" data-tooltip="See the Failure Analysis and Release Health redistribution patterns for rotation approaches." data-link="patterns">i</span>
-        </div>
-        <div class="checklist-item" data-key="c-7">
-          <input type="checkbox">
-          <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Set a realistic timeline for redistribution (not everything at once)</span>
+          <span class="check-label">Set a realistic, phased timeline for redistribution</span>
+          <span class="role-tags"><span class="role-tag manager">Manager</span></span>
           <span class="info-tip" data-tooltip="The Timeline conversation helps you prioritize by bus-factor risk rather than ease. Avoid the Big Bang Migration anti-pattern." data-link="antipatterns">i</span>
         </div>
-        <div class="checklist-item" data-key="c-8">
+        <div class="checklist-item" data-key="p2-3">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Defined the team's quality bar and how to measure it</span>
+          <span class="check-label">Defined the team's quality bar and early warning signs for regression</span>
+          <span class="role-tags"><span class="role-tag manager">Manager</span><span class="role-tag staff-lead">Staff/Lead</span></span>
           <span class="info-tip" data-tooltip="The Safety Net conversation helps you define metrics and early warning signs before you need them." data-link="conversations">i</span>
         </div>
       </div>
 
       <div class="checklist-group">
-        <h3>Knowledge Transfer</h3>
-        <div class="checklist-item" data-key="c-9">
+        <h3>Phase 3: Execute</h3>
+        <p class="phase-desc">Put the plan into action — transfer knowledge, update processes, and communicate clearly.</p>
+        <div class="checklist-item" data-key="p3-1">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Planned knowledge transfer sessions between QEs and developers</span>
+          <span class="check-label">Set up pairing and knowledge transfer between QEs and developers</span>
+          <span class="role-tags"><span class="role-tag staff-lead">Staff/Lead</span></span>
           <span class="info-tip" data-tooltip="The Pair, Then Transfer pattern works better than documentation handoffs for automation and test strategy knowledge." data-link="patterns">i</span>
         </div>
-        <div class="checklist-item" data-key="c-10">
+        <div class="checklist-item" data-key="p3-2">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Reviewed test infrastructure documentation (or lack thereof)</span>
+          <span class="check-label">Documented test infrastructure and CI/CD pipeline ownership</span>
+          <span class="role-tags"><span class="role-tag staff-lead">Staff/Lead</span><span class="role-tag team">Team</span></span>
           <span class="info-tip" data-tooltip="Check the Automation and Pipeline &amp; Infrastructure sections to understand what typically needs documenting." data-link="activities">i</span>
         </div>
-        <div class="checklist-item" data-key="c-11">
+        <div class="checklist-item" data-key="p3-3">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Reviewed CI/CD pipeline ownership and documentation</span>
-          <span class="info-tip" data-tooltip="The Document and Rotate pattern covers how to distribute pipeline knowledge before it becomes a bottleneck." data-link="patterns">i</span>
+          <span class="check-label">Updated team Definition of Done to include quality activities</span>
+          <span class="role-tags"><span class="role-tag staff-lead">Staff/Lead</span><span class="role-tag team">Team</span></span>
+          <span class="info-tip" data-tooltip="The Shift Left Into Design pattern includes making tests part of the Definition of Done." data-link="patterns">i</span>
         </div>
-        <div class="checklist-item" data-key="c-12">
+        <div class="checklist-item" data-key="p3-4">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Identified mentorship and pairing opportunities during transition</span>
-          <span class="info-tip" data-tooltip="The Support Structure conversation covers how to set up pairing and mentorship rather than just handing people new work." data-link="conversations">i</span>
+          <span class="check-label">Communicated expectations and the plan to the full team</span>
+          <span class="role-tags"><span class="role-tag manager">Manager</span></span>
+          <span class="info-tip" data-tooltip="Review the anti-patterns to frame what the team should avoid, and the redistribution patterns for what to aim for." data-link="antipatterns">i</span>
         </div>
       </div>
 
       <div class="checklist-group">
-        <h3>Communication &amp; Follow-through</h3>
-        <div class="checklist-item" data-key="c-13">
+        <h3>Phase 4: Sustain</h3>
+        <p class="phase-desc">Keep it working — build habits and check in regularly.</p>
+        <div class="checklist-item" data-key="p4-1">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Updated team Definition of Done to include quality activities</span>
-          <span class="info-tip" data-tooltip="The Shift Left Into Design pattern includes making tests part of the Definition of Done." data-link="patterns">i</span>
+          <span class="check-label">Established rotation for failure triage and release duties</span>
+          <span class="role-tags"><span class="role-tag staff-lead">Staff/Lead</span></span>
+          <span class="info-tip" data-tooltip="See the Failure Analysis and Release Health redistribution patterns for rotation approaches." data-link="patterns">i</span>
         </div>
-        <div class="checklist-item" data-key="c-14">
+        <div class="checklist-item" data-key="p4-2">
           <input type="checkbox">
           <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Communicated expectations to the full team</span>
-          <span class="info-tip" data-tooltip="Review the anti-patterns to frame what the team should avoid, and the redistribution patterns for what to aim for." data-link="antipatterns">i</span>
-        </div>
-        <div class="checklist-item" data-key="c-15">
-          <input type="checkbox">
-          <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Scheduled check-in points to assess how the transition is going</span>
+          <span class="check-label">Scheduled recurring check-ins to assess how the transition is going</span>
+          <span class="role-tags"><span class="role-tag manager">Manager</span></span>
           <span class="info-tip" data-tooltip="Use the quality bar and early warning signs from the Safety Net conversation to structure these check-ins." data-link="conversations">i</span>
-        </div>
-        <div class="checklist-item" data-key="c-16">
-          <input type="checkbox">
-          <div class="check-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="check-label">Identified early warning signs that quality is slipping</span>
-          <span class="info-tip" data-tooltip="Define these before you need them. The Safety Net conversation and the anti-patterns section both help here." data-link="conversations">i</span>
         </div>
       </div>
 
       <div class="checklist-progress">
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-        <span class="progress-text" id="progress-text">0 of 16 complete</span>
+        <span class="progress-text" id="progress-text">0 of 12 complete</span>
       </div>
 
       <div class="checklist-actions">
@@ -557,50 +601,6 @@
     </div>
   </article>
 
-  <!-- ===== ANTI-PATTERNS ===== -->
-  <article class="detail-page" data-page="antipatterns">
-    <div class="detail-inner">
-      <div class="detail-header">
-        <span class="section-icon">⚠️</span>
-        <h2>Anti-patterns</h2>
-        <p>Common mistakes teams make during the transition — and how to recognize them early</p>
-      </div>
-      <div class="antipattern-grid">
-
-        <div class="antipattern-card">
-          <span class="ap-icon">🏷️</span>
-          <h4>"Just Change the Title"</h4>
-          <p>Converting QEs to SEs on paper without actually redistributing the work. Same person, same tasks, different title. If the same individual is still doing all the quality work, nothing has actually changed.</p>
-        </div>
-
-        <div class="antipattern-card">
-          <span class="ap-icon">🚛</span>
-          <h4>"The Dump Truck"</h4>
-          <p>Piling all QE work onto remaining quality engineers or a single person instead of distributing it across the team. This creates burnout, resentment, and a worse version of the old model.</p>
-        </div>
-
-        <div class="antipattern-card">
-          <span class="ap-icon">📈</span>
-          <h4>"Same Output, More Work"</h4>
-          <p>The team absorbs quality responsibilities — test planning, failure triage, release sign-off — but nobody adjusts feature velocity expectations with leadership. People burn out trying to do both at the same pace.</p>
-        </div>
-
-        <div class="antipattern-card">
-          <span class="ap-icon">👻</span>
-          <h4>"Quality Is Someone Else's Problem"</h4>
-          <p>Developers assuming quality work will magically happen without explicit ownership assignment. If nobody is named as responsible, the work simply won't get done — until a bug reaches production.</p>
-        </div>
-
-        <div class="antipattern-card">
-          <span class="ap-icon">💥</span>
-          <h4>"Big Bang Migration"</h4>
-          <p>Trying to redistribute everything simultaneously instead of phasing the transition deliberately. Overwhelming the team with too many changes at once is a recipe for dropped balls and quality regressions.</p>
-        </div>
-
-
-      </div>
-    </div>
-  </article>
 
 </div>
 
